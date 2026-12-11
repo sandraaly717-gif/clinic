@@ -1,0 +1,123 @@
+/* Clinic - shared styles for register / login pages */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    color: #212529;
+}
+
+/* The white card around the form */
+.box {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 28px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.box h1 {
+    margin: 0 0 24px;
+    font-size: 1.6rem;
+    text-align: center;
+    color: #0d6efd;
+}
+
+/* Form fields */
+.box input[type="text"],
+.box input[type="email"],
+.box input[type="password"],
+.box input[type="tel"],
+.box input[type="date"],
+.box select {
+    display: block;
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 11px 12px;
+    font-size: 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.box input:focus,
+.box select:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+}
+
+/* Submit button */
+.box button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: #0d6efd;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.box button:hover {
+    background: #0a58ca;
+}
+
+/* Error and success messages */
+.error {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    color: #842029;
+    background: #f8d7da;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+}
+
+.success {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    color: #0f5132;
+    background: #d1e7dd;
+    border: 1px solid #badbcc;
+    border-radius: 8px;
+}
+
+/* "Already have an account?" text and links */
+.box p {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #6c757d;
+}
+
+.box a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.box a:hover {
+    text-decoration: underline;
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+    .box {
+        padding: 24px 18px;
+    }
+}
