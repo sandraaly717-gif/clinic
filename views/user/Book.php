@@ -10,11 +10,17 @@ requireRole('patient');
 $appt    = new Appointment();
 $doctors = $appt->getDoctors();
 $errors  = [];
-
+$searched = false;
 // Simple CSRF token for the confirm form
 $_SESSION['csrf'] = $_SESSION['csrf'] ?? bin2hex(random_bytes(16));
+$doctorId = (int) ($_GET['doctor_id'] ?? 0);
+$date     = $_GET['date'] ?? '';
 
-// ---------- Step 3: confirm booking (POST) ----------
+if ($doctorId && $date !== '') {
+    $doctor   = $appt->getDoctor($doctorId);
+    $slots    = $appt->getSlots($doctorId, $date);
+    $searched = true;
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $doctorId = (int) ($_POST['doctor_id'] ?? 0);
     $date     = $_POST['date'] ?? '';
@@ -92,17 +98,17 @@ require __DIR__.'/../../inc/header.php';
     </div>
 </div>
 
-<!-- Step 2 + 3: pick a time and confirm -->
+
 <?php if ($searched): ?>
 <div class="card shadow-sm">
     <div class="card-header bg-white"><strong>2. Pick a time</strong></div>
     <div class="card-body">
         <p class="mb-1">
             <strong><?= $doctor['name'] ?></strong>
-            <span class="badge text-bg-info"><?= $doctor['major'] ?></span>
+            
             &middot; <?= date('l, F j, Y', strtotime($date)) ?>
         </p>
-        
+     
 
         <?php if (!$slots): ?>
             <div class="alert alert-warning mb-0">

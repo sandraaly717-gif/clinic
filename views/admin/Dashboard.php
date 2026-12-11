@@ -49,7 +49,7 @@ $badges = [
 
 <nav class="navbar navbar-dark bg-primary mb-4">
   <div class="container">
-    <span class="navbar-brand">Clinic admin</span>
+    <span class="navbar-brand">Clinic </span>
     <span class="text-white">
       <?= h($_SESSION['name'] ?? '') ?>
       <a href="<?= BASE_URL ?>/views/logout.php" class="btn btn-sm btn-light ms-3">Logout</a>

@@ -15,18 +15,23 @@ $appointments = $dash->patientUpcoming((int) $_SESSION['user_id']);
 
 // All doctors, optionally filtered by specialty
 $allDoctors  = $appt->getDoctors();
-$specialties = array_values(array_unique(array_column($allDoctors, 'specialty')));
-$filter      = $_GET['specialty'] ?? '';
+$specialties = array_values(array_unique(array_column($allDoctors, 'speciality')));
+$filter      = $_GET['speciality'] ?? '';
 $doctors     = $filter === ''
     ? $allDoctors
-    : array_values(array_filter($allDoctors, fn($d) => $d['specialty'] === $filter));
+    : array_values(array_filter($allDoctors, fn($d) => $d['speciality'] === $filter));
 
 $pageTitle = 'Patient Dashboard';  
-require __DIR__.'/../../inc/header.php';
+//require __DIR__.'/../../inc/header.php';
 require __DIR__.'/../../inc/nav.php';
 ?>
 <h3 class="mb-4">Welcome, <?= $_SESSION['name'] ?></h3>
-
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= $pageTitle ?> | Clinic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
 <!-- Stats -->
 <div class="row g-3 mb-4">
     <div class="col-md-6">

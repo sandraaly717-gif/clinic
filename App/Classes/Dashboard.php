@@ -36,7 +36,7 @@ class Dashboard
                     d.name AS doctor_name, s.name AS specialty
              FROM appointments a
              JOIN doctors d ON d.id = a.doctor_id
-             JOIN specialties s ON s.id = d.specialty_id
+             JOIN specialties s ON s.id = d.speciality_id
              WHERE a.patient_id = ? AND a.appointment_date >= CURDATE()
              AND a.status IN ('pending','confirmed')
              ORDER BY a.appointment_date, a.appointment_time

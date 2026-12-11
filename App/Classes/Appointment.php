@@ -13,9 +13,9 @@ class Appointment {
    
     public function getDoctors(): array {
         return $this->db->query(
-            "SELECT d.id, d.name, s.name AS specialty, d.bio
+            "SELECT d.id, d.name, s.name AS speciality, d.bio
              FROM doctors d
-             JOIN specialties s ON s.id = d.specialty_id
+             JOIN specialties s ON s.id = d.speciality_id
              ORDER BY s.name, d.name"
         )->fetchAll();
     }
@@ -55,17 +55,16 @@ public function book($doctor_id,$patient_id,$appointment_date,$appointment_time,
     ]);
 }
 
-public function getSlots(int $doctorId,$date){
+public function getSlots(int $doctorId,string $day){
     $pdo=Database::connect();
-    $st = $pdo->prepare('SELECT start,end FROM schedules
-     WHERE doctor_id = :doctorId AND date = :date');
+    $st = $pdo->prepare('SELECT start_time,end_time FROM schedules
+     WHERE doctor_id = :doctor_id AND day_of_week = :day_of_week');
      $st->execute([
-        ':doctorId' => $doctorId,
-        ':date' => $date
+        ':doctor_id' => $doctorId,
+        ':day_of_week' => $day
      ]);
-     return $st->fetchAll;
+     return $st->fetchAll();
 }
-
 
 
 
@@ -103,7 +102,7 @@ public function getAppointmentForPatient(int $patientId, string $filter = 'all')
              FROM appointments a
              JOIN doctors d ON d.id = a.doctor_id
              JOIN users u ON u.id = d.user_id
-             JOIN specialties s ON s.id = d.specialty_id
+             JOIN specialties s ON s.id = d.speciality_id
              WHERE a.patient_id = ? $where
              ORDER BY a.appointment_date DESC, a.appointment_time DESC"
         );
